@@ -6,6 +6,10 @@ Live demo: https://abdalmahmoud-adil-alnoor.github.io/clinic-salon-booking-syste
 
 ![معاينة لوحة التحكم](dashboard-preview.png)
 
+![Premium-preview](premium-preview.png)
+
+![Premium-features](premium-features.png)
+
 ## الميزات
 
 - حجز المواعيد وإدارتها.
