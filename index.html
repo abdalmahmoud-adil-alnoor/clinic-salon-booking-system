@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookCare Premium Booking | Abdalmahmoud Adil Alnoor Suliman</title>
+<meta name="description" content="Premium clinic and salon booking experience with smart recommendations, calendar, favorites, reviews, waitlist and loyalty. Developed by Abdalmahmoud Adil Alnoor Suliman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bgFx" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="gridFx"></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="BookCare home">
+    <span class="brandMark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8c2.5 2 4.5 2 7 0 2.5 2 4.5 2 7 0M5 16c2.5 2 4.5 2 7 0 2.5 2 4.5 2 7 0"/></svg></span>
+    <span><strong>BookCare</strong><small data-i18n="brandSub">Premium care booking</small></span>
+  </a>
+  <nav class="mainNav" aria-label="Primary">
+    <a href="#discover" data-i18n="navDiscover">Discover</a>
+    <a href="#providers" data-i18n="navProviders">Specialists</a>
+    <a href="#myBookings" data-i18n="navBookings">My bookings</a>
+    <a href="#loyalty" data-i18n="navLoyalty">Loyalty</a>
+  </nav>
+  <div class="topActions">
+    <button id="notifBtn" class="iconBtn" type="button" aria-label="Notifications">
+      <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7M10 20a2 2 0 0 0 4 0"/></svg>
+      <span id="notifBadge" class="badge hidden">0</span>
+    </button>
+    <button id="langBtn" class="pillBtn" type="button">العربية</button>
+    <span id="userChip" class="userChip hidden"></span>
+    <button id="authBtn" class="primaryBtn small" type="button" data-i18n="login">Login</button>
+    <button id="logoutBtn" class="pillBtn hidden" type="button" data-i18n="logout">Logout</button>
+  </div>
+  <div id="notifPanel" class="notifPanel hidden" role="dialog" aria-label="Notifications">
+    <div class="panelHead"><strong data-i18n="notifications">Notifications</strong><button id="markReadBtn" class="textBtn" type="button" data-i18n="markAllRead">Mark all read</button></div>
+    <div id="notifList"></div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero reveal">
+    <div class="heroCopy">
+      <p class="eyebrow"><span class="liveDot"></span><span data-i18n="eyebrow">Live premium demo</span></p>
+      <h1><span data-i18n="heroTitle1">Care that fits</span><br><span class="gradText" data-i18n="heroTitle2">your day, beautifully.</span></h1>
+      <p class="heroSub" data-i18n="heroSub">Discover top rated clinics and salons, get smart recommendations, pick a time on an interactive calendar, and earn loyalty points on every visit.</p>
+      <form id="heroSearch" class="searchBar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Search service, specialist, clinic or city">
+        <select id="citySelect" aria-label="City"></select>
+        <button class="primaryBtn" type="submit" data-i18n="search">Search</button>
+      </form>
+      <div id="categoryChips" class="chips"></div>
+      <div class="heroStats" id="heroStats"></div>
+      <p class="demoNote" data-i18n="demoNotice">Demo data is saved only in this browser. The full project includes a secure backend and database.</p>
+    </div>
+    <div class="heroVisual" aria-hidden="true">
+      <div class="phoneCard">
+        <div class="phoneHead"><span class="avatar a1">SA</span><div><strong>Dr. Sara Ahmed</strong><small data-i18n="nextAvailable">Next available today</small></div><span class="ratePill">★ 4.9</span></div>
+        <div class="miniCal" id="miniCal"></div>
+        <div class="miniSlots"><span>10:00</span><span class="picked">11:30</span><span>13:00</span><span>15:30</span></div>
+        <div class="phoneFoot"><span data-i18n="earnPoints">Earn 20 loyalty points</span><strong>200 SAR</strong></div>
+      </div>
+      <div class="floatCard fc1"><span class="fcIcon">♥</span><div><strong data-i18n="favSaved">Favorite saved</strong><small>Glow Studio</small></div></div>
+      <div class="floatCard fc2"><span class="fcIcon gold">★</span><div><strong>4.9 / 5</strong><small data-i18n="fromReviews">from verified reviews</small></div></div>
+      <div class="floatCard fc3"><span class="fcIcon violet">◆</span><div><strong data-i18n="smartPick">Smart pick for you</strong><small data-i18n="basedOnHistory">Based on your visits</small></div></div>
+    </div>
+  </section>
+
+  <section id="recommend" class="section reveal">
+    <div class="sectionHead">
+      <div><p class="kicker" data-i18n="smartKicker">Smart recommendations</p><h2 data-i18n="smartTitle">Picked for you</h2><p data-i18n="smartSub">Ranked by rating, your favorites, visit history and earliest availability.</p></div>
+      <span class="aiPill"><span class="liveDot"></span><span data-i18n="aiRanked">AI ranked live</span></span>
+    </div>
+    <div id="recommendGrid" class="recGrid"></div>
+  </section>
+
+  <section id="discover" class="section reveal">
+    <div class="sectionHead">
+      <div><p class="kicker" data-i18n="discoverKicker">Discover</p><h2 data-i18n="discoverTitle">Services and experiences</h2></div>
+      <span id="resultCount" class="resultCount"></span>
+    </div>
+    <div class="filterBar card">
+      <label><span data-i18n="category">Category</span><select id="catSelect"></select></label>
+      <label><span data-i18n="maxPrice">Max price</span><span class="rangeWrap"><input id="priceRange" type="range" min="100" max="600" step="10" value="600"><b id="priceLabel"></b></span></label>
+      <label><span data-i18n="minRating">Min rating</span><select id="ratingSelect"><option value="0">★ 0+</option><option value="4.5">★ 4.5+</option><option value="4.8">★ 4.8+</option></select></label>
+      <label><span data-i18n="sortBy">Sort by</span><select id="sortSelect"></select></label>
+      <label class="checkLabel"><input id="favOnly" type="checkbox"><span data-i18n="favoritesOnly">Favorites only</span></label>
+      <button id="clearFilters" class="pillBtn dark" type="button" data-i18n="clear">Clear</button>
+    </div>
+    <div id="catalogGrid" class="catalogGrid"></div>
+    <div id="catalogEmpty" class="empty hidden"></div>
+  </section>
+
+  <section id="providers" class="section reveal">
+    <div class="sectionHead"><div><p class="kicker" data-i18n="providersKicker">Specialists</p><h2 data-i18n="providersTitle">Meet the experts</h2></div></div>
+    <div id="providerGrid" class="providerGrid"></div>
+  </section>
+
+  <section class="section twoCol reveal">
+    <div id="myBookings" class="card panel">
+      <div class="panelHead"><div><p class="kicker" data-i18n="bookingsKicker">Your schedule</p><h2 id="bookingsTitle" data-i18n="myBookings">My bookings</h2></div><button id="refreshBtn" class="iconBtn darkIcon" type="button" aria-label="Refresh">↻</button></div>
+      <div class="tabs" id="bookingTabs"></div>
+      <div id="bookingsList" class="stack"></div>
+    </div>
+    <div class="stack">
+      <div id="loyalty" class="card panel loyaltyCard">
+        <div class="panelHead"><div><p class="kicker light" data-i18n="loyaltyKicker">BookCare Rewards</p><h2 data-i18n="loyaltyTitle">Loyalty points</h2></div><span id="tierPill" class="tierPill">Silver</span></div>
+        <div id="loyaltyBody"></div>
+      </div>
+      <div class="card panel">
+        <div class="panelHead"><div><p class="kicker" data-i18n="waitlistKicker">Waitlist</p><h2 data-i18n="waitlistTitle">Waiting for a slot</h2></div></div>
+        <div id="waitlistList" class="stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="sectionHead"><div><p class="kicker" data-i18n="reviewsKicker">Reviews</p><h2 data-i18n="reviewsTitle">Loved by customers</h2></div></div>
+    <div id="reviewsGrid" class="reviewsGrid"></div>
+  </section>
+
+  <section id="adminCard" class="section hidden reveal">
+    <div class="sectionHead"><div><p class="kicker" data-i18n="dashboardKicker">Operations</p><h2 data-i18n="dashboard">Dashboard</h2></div></div>
+    <div id="stats" class="statsGrid"></div>
+    <div class="card panel"><h3 data-i18n="bookingsByService">Bookings by service</h3><div id="chartBars" class="chartBars"></div></div>
+  </section>
+
+  <section class="section reveal">
+    <div class="ctaCard">
+      <div><h2 data-i18n="ctaTitle">Your next appointment is one tap away</h2><p data-i18n="ctaSub">Smart picks, real availability, instant confirmation and rewards on every visit.</p></div>
+      <button class="primaryBtn lightBtn" type="button" data-action="scrollDiscover" data-i18n="bookNow">Book now</button>
+    </div>
+    <div class="resetRow"><span data-i18n="resetHint">Reset this browser demo to its starting sample data.</span><button id="resetBtn" class="textBtn danger" type="button" data-i18n="reset">Reset demo</button></div>
+  </section>
+</main>
+
+<footer>
+  <strong>BookCare</strong>
+  <span data-i18n="developedBy">Developed by</span> Abdalmahmoud Adil Alnoor Suliman · عبدالمحمود عادل النور سليمان
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
