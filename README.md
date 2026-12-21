@@ -1,6 +1,6 @@
 # clinic-salon-booking-system
 
-Live demo: https://clinic-salon-booking.abdalmahmoud-me.workers.dev
+Live demo: https://abdalmahmoud-adil-alnoor.github.io/clinic-salon-booking-system/
 
 نظام حجز للعيادات والصالونات، مع لوحة تحكم لمتابعة الحجوزات والعملاء والخدمات والإيرادات.
 
