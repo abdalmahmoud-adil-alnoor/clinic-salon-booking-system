@@ -1,5 +1,7 @@
 # clinic-salon-booking-system
 
+Live demo: https://clinic-salon-booking.abdalmahmoud-me.workers.dev
+
 نظام حجز للعيادات والصالونات، مع لوحة تحكم لمتابعة الحجوزات والعملاء والخدمات والإيرادات.
 
 ![معاينة لوحة التحكم](dashboard-preview.png)
