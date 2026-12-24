@@ -1,0 +1,20 @@
+:root{--ink:#14213d;--teal:#0f766e;--mint:#ccfbf1;--bg:#f4f7f7;--card:#fff;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(135deg,#0f766e,#134e4a 55%,#14213d);color:white;padding:22px 5vw 54px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}nav strong{font-size:24px}
+.heroText{max-width:760px;margin:54px auto 0;text-align:center}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:10px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:var(--mint);font-weight:700}
+main{max-width:1040px;margin:-28px auto 40px;padding:0 18px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid #e2e8f0;border-radius:20px;padding:24px;box-shadow:0 16px 40px rgba(15,23,42,.08)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}label{display:grid;gap:7px;font-weight:650;margin:10px 0}
+input,select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:white}
+button{border:0;border-radius:12px;padding:12px 18px;background:var(--teal);color:white;font:inherit;font-weight:750;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.ghost{background:rgba(255,255,255,.14);color:inherit;border:1px solid rgba(255,255,255,.35)}
+.card .ghost{color:var(--ink);border-color:#cbd5e1}.hidden{display:none!important}.hint{color:var(--muted);font-size:14px}
+.slots{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}.slot{background:#ecfdf5;color:#065f46;border:1px solid #99f6e4}
+.slot.selected{background:var(--teal);color:white}.row{display:flex;justify-content:space-between;align-items:center}
+.bookings{display:grid;gap:12px}.booking{border:1px solid #e2e8f0;border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.booking small{color:var(--muted)}.status{font-weight:800;color:var(--teal)}.cancel{background:#fff1f2;color:#be123c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stat{background:#f0fdfa;border-radius:16px;padding:16px}
+.stat b{display:block;font-size:28px}footer{text-align:center;color:var(--muted);padding:28px}#message{text-align:center;font-weight:700}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.booking{align-items:flex-start;flex-direction:column}.heroText{margin-top:34px}}

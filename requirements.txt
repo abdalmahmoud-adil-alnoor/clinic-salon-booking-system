@@ -1,0 +1,2 @@
+# No runtime dependencies. Python 3.10+ standard library only.
+# Developed by Abdalmahmoud Adil Alnoor Suliman

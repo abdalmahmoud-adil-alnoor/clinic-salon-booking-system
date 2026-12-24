@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic and Salon Booking | Abdalmahmoud Adil Alnoor Suliman</title>
+  <meta name="description" content="Book clinic and salon appointments. Developed by Abdalmahmoud Adil Alnoor Suliman.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <strong id="brand">BookCare</strong>
+    <div>
+      <button id="langBtn" class="ghost" type="button">العربية</button>
+      <span id="userLabel"></span>
+      <button id="logoutBtn" class="ghost hidden" type="button">Logout</button>
+    </div>
+  </nav>
+  <div class="heroText">
+    <p class="eyebrow" data-i18n="eyebrow">Clinics and salons in one place</p>
+    <h1 data-i18n="title">Book your appointment in minutes</h1>
+    <p data-i18n="subtitle">Choose a service, provider, date and available time. No double booking.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="authCard">
+    <h2 data-i18n="login">Login</h2>
+    <form id="loginForm">
+      <label>Email <input name="email" type="email" value="customer@demo.local" required></label>
+      <label><span data-i18n="password">Password</span> <input name="password" type="password" value="Customer123!" required></label>
+      <button type="submit" data-i18n="login">Login</button>
+    </form>
+    <details>
+      <summary data-i18n="createAccount">Create account</summary>
+      <form id="registerForm">
+        <label><span data-i18n="name">Name</span> <input name="name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label><span data-i18n="phone">Phone</span> <input name="phone"></label>
+        <label><span data-i18n="password">Password</span> <input name="password" type="password" minlength="8" required></label>
+        <button type="submit" data-i18n="register">Register</button>
+      </form>
+    </details>
+    <p class="hint">Demo: customer@demo.local / Customer123! · admin@demo.local / Admin123!</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="book">New booking</h2>
+    <div class="grid">
+      <label><span data-i18n="service">Service</span><select id="serviceSelect"></select></label>
+      <label><span data-i18n="provider">Provider</span><select id="providerSelect"></select></label>
+      <label><span data-i18n="date">Date</span><input id="dateInput" type="date"></label>
+    </div>
+    <button id="slotsBtn" type="button" data-i18n="showTimes">Show available times</button>
+    <div id="slots" class="slots"></div>
+    <label><span data-i18n="notes">Notes</span><input id="notesInput" placeholder="Optional"></label>
+    <button id="bookBtn" type="button" disabled data-i18n="confirm">Confirm booking</button>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2 data-i18n="myBookings">My bookings</h2><button id="refreshBtn" class="ghost" type="button">↻</button></div>
+    <div id="bookings" class="bookings"></div>
+  </section>
+
+  <section class="card hidden" id="adminCard">
+    <h2>Admin dashboard</h2>
+    <div id="stats" class="stats"></div>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+<footer>Developed by Abdalmahmoud Adil Alnoor Suliman · عبدالمحمود عادل النور سليمان</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
